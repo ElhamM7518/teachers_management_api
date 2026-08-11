@@ -8,8 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * NEW CONCEPT: composite primary key for test_completion (test_id + student_id),
- * matching Flutter's PRIMARY KEY(test_id, student_id).
+ * Composite primary key for test_completion (test_id + student_id).
  */
 @Getter
 @Setter

@@ -3,7 +3,7 @@ package com.elham.teachersmanagementapi.api.dto;
 import java.math.BigDecimal;
 import java.util.List;
 
-/** Mirrors Flutter GradingTitleModel including nested gradingItems. */
+/** Grading title response including nested grading items. */
 public record GradingTitleResponse(
         Long id,
         Long classId,

@@ -44,7 +44,7 @@ public class SecurityConfig {
                                 "/api/v1/auth/login",
                                 "/api/v1/auth/refresh",
                                 "/api/v1/auth/logout",
-                                // Photos use UUID filenames; Flutter Image.network cannot send Bearer easily
+                                // Photos use UUID filenames; media is served publicly without Bearer
                                 "/media/**",
                                 // OpenAPI / Swagger UI (springdoc)
                                 "/v3/api-docs/**",
@@ -65,7 +65,7 @@ public class SecurityConfig {
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
                 .toList();
-        // Use origin patterns so Flutter web on any localhost port works
+        // Origin patterns allow local clients on varying localhost ports
         configuration.setAllowedOriginPatterns(origins);
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));

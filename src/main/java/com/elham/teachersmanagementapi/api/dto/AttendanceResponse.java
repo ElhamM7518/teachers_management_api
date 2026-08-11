@@ -5,8 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 /**
- * Mirrors Flutter AttendanceModel JSON shape for easier remote integration.
- * Flutter fields: id?, isPresent, date, class_id, student_id
+ * Attendance row response: id, isPresent, date, class_id, student_id.
  */
 public record AttendanceResponse(
         Long id,

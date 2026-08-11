@@ -2,7 +2,7 @@ package com.elham.teachersmanagementapi.api.dto;
 
 import java.math.BigDecimal;
 
-/** Mirrors Flutter StudentScoreModel. */
+/** Student score response payload. */
 public record StudentScoreResponse(
         Long id,
         Long gradingTitleId,

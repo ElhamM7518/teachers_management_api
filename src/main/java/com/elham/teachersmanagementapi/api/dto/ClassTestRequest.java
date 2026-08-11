@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
-/** Mirrors Flutter TestModel JSON. */
+/** Request body for creating or updating a class test. */
 public record ClassTestRequest(
         @NotBlank String title,
         @NotNull LocalDateTime startDateTime,

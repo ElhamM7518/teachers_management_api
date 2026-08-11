@@ -66,7 +66,7 @@ public class LocalFileStorageService implements StorageService {
                 Files.copy(inputStream, destination, StandardCopyOption.REPLACE_EXISTING);
             }
 
-            // Public path Flutter (and browsers) will request
+            // Public path clients will request
             String prefix = properties.publicPathPrefix().endsWith("/")
                     ? properties.publicPathPrefix().substring(0, properties.publicPathPrefix().length() - 1)
                     : properties.publicPathPrefix();

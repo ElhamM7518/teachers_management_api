@@ -1,8 +1,7 @@
 package com.elham.teachersmanagementapi.api.dto;
 
 /**
- * Student row for test details screen.
- * Flutter returns testCompleted as 0/1 int; we expose boolean + keep photo field name.
+ * Student row for a test details view, including completion flag and photo field.
  */
 public record TestStudentResponse(
         Long id,

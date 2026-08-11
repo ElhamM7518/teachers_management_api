@@ -19,7 +19,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     /**
      * Serves files written by {@link com.elham.teachersmanagementapi.storage.LocalFileStorageService}
-     * at {@code /media/**} so Flutter can load them with {@code Image.network(baseUrl + photoUrl)}.
+     * at {@code /media/**} so clients can load them via {@code baseUrl + photoUrl}.
      */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {

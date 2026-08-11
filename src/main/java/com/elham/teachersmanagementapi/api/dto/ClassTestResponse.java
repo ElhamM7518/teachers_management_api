@@ -3,7 +3,7 @@ package com.elham.teachersmanagementapi.api.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 
-/** Mirrors Flutter TestModel JSON. */
+/** Class test response payload. */
 public record ClassTestResponse(
         Long id,
         String title,

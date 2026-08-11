@@ -33,14 +33,14 @@ public class AttendanceController {
 
     private final AttendanceService attendanceService;
 
-    /** Flutter: getClassAttendanceList(classId) */
+    /** List attendance for a class (students with per-date presence). */
     @GetMapping("/classes/{classId}/attendance")
     public ResponseEntity<List<StudentAttendanceResponse>> getClassAttendanceList(
             @PathVariable Long classId) {
         return ResponseEntity.ok(attendanceService.getClassAttendanceList(classId));
     }
 
-    /** Flutter: createClassAttendance(classId, date) */
+    /** Create attendance rows for a class on a given date. */
     @PostMapping("/classes/{classId}/attendance")
     public ResponseEntity<Map<String, Integer>> createClassAttendance(
             @PathVariable Long classId, @Valid @RequestBody CreateClassAttendanceRequest request) {
@@ -48,7 +48,7 @@ public class AttendanceController {
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("createdCount", created));
     }
 
-    /** Flutter: deleteClassAttendance(classId, date) */
+    /** Delete attendance for a class on a given date. */
     @DeleteMapping("/classes/{classId}/attendance")
     public ResponseEntity<Void> deleteClassAttendance(
             @PathVariable Long classId,
@@ -57,7 +57,7 @@ public class AttendanceController {
         return ResponseEntity.noContent().build();
     }
 
-    /** Flutter: updateClassAttendanceDate(classId, oldDate, newDate) */
+    /** Move a class attendance session from one date to another. */
     @PutMapping("/classes/{classId}/attendance/date")
     public ResponseEntity<Void> updateClassAttendanceDate(
             @PathVariable Long classId, @Valid @RequestBody UpdateAttendanceDateRequest request) {
@@ -65,7 +65,7 @@ public class AttendanceController {
         return ResponseEntity.noContent().build();
     }
 
-    /** Flutter: updateStudentAttendanceStatus(attendance) */
+    /** Update a single student's presence for an attendance row. */
     @PutMapping("/attendance/status")
     public ResponseEntity<AttendanceResponse> updateStudentAttendanceStatus(
             @Valid @RequestBody AttendanceRequest request) {

@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 /**
- * Mirrors Flutter AttendanceModel used by updateStudentAttendanceStatus.
+ * Request body for updating a student's attendance status.
  */
 public record AttendanceRequest(
         Long id,

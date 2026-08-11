@@ -25,8 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Mirrors Flutter AttendanceLocalDataSource operations so the remote API
- * can later replace local sqflite calls with minimal Flutter changes.
+ * Attendance operations for class sessions and per-student presence.
  */
 @Service
 @RequiredArgsConstructor
@@ -55,7 +54,7 @@ public class AttendanceService {
                 .map(Attendance::getDate)
                 .collect(Collectors.toSet());
 
-        // Fill missing student/date combinations (same behavior as Flutter local DS)
+        // Fill missing student/date combinations for enrolled students
         for (Student student : enrolledStudents) {
             for (LocalDate date : dates) {
                 boolean exists = existing.stream().anyMatch(a -> a.getStudent().getId().equals(student.getId())
