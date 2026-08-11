@@ -1,0 +1,1 @@
+ALTER TABLE class_schedules RENAME COLUMN date_time TO datetime;
