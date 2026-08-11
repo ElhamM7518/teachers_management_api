@@ -51,13 +51,13 @@ public interface SchoolClassMapper {
         }
         for (ClassSchedule schedule : schoolClass.getSchedules()) {
             schedule.setSchoolClass(schoolClass);
-            syncWeekdayFromDateTime(schedule);
         }
     }
 
     /**
      * Replaces schedules in-place so orphanRemoval deletes removed rows.
      * Pass {@code null} to leave existing schedules unchanged.
+     * Weekday comes from the client (recurring ISO Mon=1 .. Sun=7); datetime is the slot time.
      */
     default void replaceSchedules(SchoolClass schoolClass, List<CreateScheduleRequest> schedules) {
         if (schedules == null) {
@@ -67,18 +67,7 @@ public interface SchoolClassMapper {
         for (CreateScheduleRequest request : schedules) {
             ClassSchedule schedule = toScheduleEntity(request);
             schedule.setSchoolClass(schoolClass);
-            syncWeekdayFromDateTime(schedule);
             schoolClass.getSchedules().add(schedule);
-        }
-    }
-
-    /**
-     * Persist weekday derived from datetime (ISO Mon=1 .. Sun=7) so DB CHECK and
-     * calendar filters stay consistent even if the client sends a mismatched weekday.
-     */
-    default void syncWeekdayFromDateTime(ClassSchedule schedule) {
-        if (schedule.getDatetime() != null) {
-            schedule.setWeekday(schedule.getDatetime().getDayOfWeek().getValue());
         }
     }
 }
