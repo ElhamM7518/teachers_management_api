@@ -1,0 +1,24 @@
+# Local Postgres for development only.
+# I'm familiar with loading credentials from env vars / .env (e.g. POSTGRES_PASSWORD=${POSTGRES_PASSWORD}),
+# but this public portfolio project uses a fixed username/password on purpose so anyone can
+# clone the repo and run `docker compose up` without extra setup. Do not reuse this pattern for real secrets.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: teachers-management-db
+    environment:
+      POSTGRES_DB: teacher_management
+      POSTGRES_USER: teacher
+      POSTGRES_PASSWORD: teacher
+    ports:
+      - "5432:5432"
+    volumes:
+      - teachers_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teacher -d teacher_management"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  teachers_pg_data:
